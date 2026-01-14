@@ -73,11 +73,11 @@ export async function searchDPEByLocation(
       size: limit.toString(),
     });
 
-    // Si une classe est demandée, on l'ajoute au query parameter de l'ADEME
     if (classe && classe !== 'N') {
-      params.append('q', `classe_consommation_energie:${classe}`);
-      params.append('q_mode', 'all');
+       params.append('qs', `classe_consommation_energie:"${classe}"`);
     }
+
+    console.log("ADEME API params:", params.toString());
 
     const response = await fetch(`${ADEME_API_URL}?${params}`);
 
